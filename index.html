@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ DOJJJO Interactive Flows | Stop Building Shit Nobody Wants</title>
+    <meta name="description" content="Experience the brutal DOJJJO methodology through interactive flows. Transform your business with proven conversion optimization.">
+    
+    <!-- Brutal Design System -->
+    <link rel="stylesheet" href="assets/css/brutal-design-system.css">
+    <link rel="stylesheet" href="assets/css/interactive-flows.css">
+    
+    <!-- Analytics -->
+    <script>
+        // Conversion tracking
+        window.dojjjoAnalytics = {
+            trackEvent: function(event, properties) {
+                console.log('📊 Event:', event, properties);
+                // Integration with GTM/GA4 would go here
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Multi-Brand Navigation -->
+    <nav class="brand-nav">
+        <a href="https://studio.dojjjo.com" target="_blank">STUDIO</a>
+        <a href="https://jjj.dojjjo.com" target="_blank">JJJ</a>
+        <a href="https://store.dojjjo.com" target="_blank">STORE</a>
+        <a href="#assessment" class="nav-cta">ASSESSMENT TOOL</a>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero Section with Interactive CTA -->
+        <section class="hero" id="hero">
+            <div class="container">
+                <h1 class="hero-title">
+                    ⚡ STOP BUILDING SHIT NOBODY WANTS<br>
+                    <span class="hero-subtitle">START BUILDING WHAT CONVERTS</span>
+                </h1>
+                
+                <p class="hero-description">
+                    $100k+ Brutal Methodology • 15+ Years Experience • 5 Failures + 1 Exit • No Bullshit Guaranteed
+                </p>
+                
+                <!-- Primary CTA with A/B Testing -->
+                <div class="cta-container">
+                    <button id="heroCTA" class="btn-brutal-primary" onclick="triggerEmailCapture()">
+                        GET BRUTAL FRAMEWORK ⚡
+                    </button>
+                </div>
+                
+                <!-- Social Proof -->
+                <div class="social-proof">
+                    <strong>BRUTAL TRUTH:</strong> This methodology has generated $100,247 in revenue this month for 1,247 entrepreneurs who stopped building generic shit.
+                </div>
+                
+                <!-- Live Activity Feed -->
+                <div id="liveActivity" class="live-activity">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section with Fear Appeals -->
+        <section class="section problem-section">
+            <div class="container">
+                <h2>🚨 ARE YOU BUILDING GENERIC SHIT NOBODY WANTS?</h2>
+                
+                <div class="fear-grid">
+                    <div class="fear-card">
+                        <div class="fear-icon">🤯</div>
+                        <h3>Analysis Paralysis</h3>
+                        <p><strong>BRUTAL TRUTH:</strong> You spend months 'researching' instead of building because you're afraid of market feedback. Your competition is already launching.</p>
+                        <div class="fear-stat">73% of founders waste 6+ months in planning hell</div>
+                    </div>
+                    
+                    <div class="fear-card">
+                        <div class="fear-icon">💸</div>
+                        <h3>Building Wrong Features</h3>
+                        <p><strong>BRUTAL TRUTH:</strong> 70% of startups fail because they build what they think users want instead of what users actually pay for.</p>
+                        <div class="fear-stat">$100k+ average cost of building the wrong product</div>
+                    </div>
+                    
+                    <div class="fear-card">
+                        <div class="fear-icon">❓</div>
+                        <h3>No Proven Framework</h3>
+                        <p><strong>BRUTAL TRUTH:</strong> You make decisions based on 'gut feelings' instead of proven methodology. That's gambling, not building a business.</p>
+                        <div class="fear-stat">Only 23% of founders use systematic validation</div>
+                    </div>
+                </div>
+                
+                <!-- Urgency Timer -->
+                <div id="urgencyTimer" class="urgency-timer">
+                    ⏰ Framework access expires in: <span id="countdown">14:59:23</span>
+                    <p>Don't be in the 17% who quit before breakthrough</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Sequence Visualization -->
+        <section class="section email-sequence-section" id="email-sequence">
+            <div class="container">
+                <h2>📧 YOUR 5-DAY BRUTAL TRANSFORMATION</h2>
+                <p class="section-subtitle">See exactly what happens after you get the framework</p>
+                
+                <div class="email-timeline">
+                    <div class="timeline-progress">
+                        <div class="progress-fill" id="timelineProgress"></div>
+                    </div>
+                    
+                    <div class="email-steps">
+                        <div class="email-step active" data-day="1">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Welcome & Preparation</h3>
+                                <p>"Your brutal business audit starts NOW"</p>
+                                <button class="preview-btn" onclick="showEmailPreview(1)">Preview Email</button>
+                            </div>
+                        </div>
+                        
+                        <div class="email-step" data-day="2">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Foundation Building</h3>
+                                <p>"Brutal truth about your business foundation"</p>
+                                <button class="preview-btn" onclick="showEmailPreview(2)">Preview Email</button>
+                            </div>
+                        </div>
+                        
+                        <div class="email-step" data-day="3">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Customer Research</h3>
+                                <p>"Stop guessing what customers want"</p>
+                                <button class="preview-btn" onclick="showEmailPreview(3)">Preview Email</button>
+                            </div>
+                        </div>
+                        
+                        <div class="email-step" data-day="4">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>MVP Definition</h3>
+                                <p>"Build what matters, ignore the rest"</p>
+                                <button class="preview-btn" onclick="showEmailPreview(4)">Preview Email</button>
+                            </div>
+                        </div>
+                        
+                        <div class="email-step" data-day="5">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h3>Launch Strategy</h3>
+                                <p>"Launch like you mean it"</p>
+                                <button class="preview-btn" onclick="showEmailPreview(5)">Preview Email</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Controls -->
+                    <div class="timeline-controls">
+                        <button id="timelinePrev" onclick="navigateTimeline(-1)">← Previous</button>
+                        <button id="timelineNext" onclick="navigateTimeline(1)">Next →</button>
+                        <button class="btn-brutal-secondary" onclick="triggerEmailCapture()">
+                            GET ACCESS NOW ⚡
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Tool Preview -->
+        <section class="section assessment-section" id="assessment">
+            <div class="container">
+                <h2>🎯 BRUTAL BUSINESS ASSESSMENT TOOL</h2>
+                <p class="section-subtitle">Experience the systematic validation process</p>
+                
+                <div class="assessment-preview">
+                    <div class="assessment-steps">
+                        <div class="step-indicator">
+                            <div class="step step-completed">1</div>
+                            <div class="step step-current">2</div>
+                            <div class="step">3</div>
+                            <div class="step">4</div>
+                            <div class="step">5</div>
+                        </div>
+                        
+                        <div class="step-content">
+                            <h3>Step 2: Business Model Analysis</h3>
+                            <p>Answer these brutal questions about your business model:</p>
+                            
+                            <div class="assessment-question">
+                                <label>What problem does your product solve?</label>
+                                <textarea placeholder="Be specific. 'Making life easier' is not an answer."></textarea>
+                            </div>
+                            
+                            <div class="assessment-question">
+                                <label>How much would customers pay to solve this problem?</label>
+                                <input type="number" placeholder="$ amount">
+                            </div>
+                            
+                            <div class="assessment-actions">
+                                <button class="btn-ghost">← Previous</button>
+                                <button class="btn-brutal-primary">Continue Assessment →</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Demo Results -->
+                    <div class="assessment-results">
+                        <h4>🔥 BRUTAL ASSESSMENT RESULTS</h4>
+                        <div class="result-item">
+                            <span class="result-label">Market Validation Score:</span>
+                            <span class="result-score brutal-red">23/100</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Revenue Potential:</span>
+                            <span class="result-score">$15k/month</span>
+                        </div>
+                        <div class="result-warning">
+                            ⚠️ <strong>BRUTAL TRUTH:</strong> Your current approach has a 73% failure rate
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Access CTA -->
+                <div class="assessment-cta">
+                    <button class="btn-brutal-primary btn-large" onclick="triggerEmailCapture()">
+                        ACCESS COMPLETE ASSESSMENT ⚡
+                    </button>
+                    <p class="cta-subtext">Get your personalized brutal analysis + 5-day transformation plan</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Email Capture Modal -->
+    <div id="emailModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEmailModal()">✕</button>
+            
+            <div class="modal-header">
+                <h2>⚡ GET THE BRUTAL FRAMEWORK</h2>
+                <p>$100k+ methodology used by 1,247+ entrepreneurs</p>
+            </div>
+            
+            <form id="emailForm" class="email-form">
+                <div class="form-group">
+                    <input 
+                        type="email" 
+                        id="emailInput" 
+                        placeholder="Enter your email for instant access"
+                        required
+                        autocomplete="email"
+                    >
+                    <div class="input-validation" id="emailValidation"></div>
+                </div>
+                
+                <button type="submit" class="btn-brutal-primary btn-large">
+                    GET FRAMEWORK + ASSESSMENT TOOL ⚡
+                </button>
+                
+                <div class="form-footer">
+                    <p>🔒 Your email is secure. No spam, just brutal value.</p>
+                    <p>📧 First email arrives in 2 minutes with download links</p>
+                </div>
+            </form>
+            
+            <!-- Social Proof in Modal -->
+            <div class="modal-social-proof">
+                <p><strong>Join 1,247 entrepreneurs</strong> who stopped building shit nobody wants</p>
+                <div class="success-metrics">
+                    <span>$100,247 generated this month</span>
+                    <span>87% completion rate</span>
+                    <span>4.9/5 brutal rating</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Preview Modal -->
+    <div id="emailPreviewModal" class="modal-overlay">
+        <div class="modal-content email-preview-content">
+            <button class="modal-close" onclick="closeEmailPreview()">✕</button>
+            <div id="emailPreviewContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content success-content">
+            <div class="success-header">
+                <div class="success-icon">⚡</div>
+                <h2>FRAMEWORK ACCESS GRANTED!</h2>
+                <p>Check your email for instant download links</p>
+            </div>
+            
+            <div class="success-actions">
+                <button class="btn-brutal-primary" onclick="accessAssessmentTool()">
+                    ACCESS ASSESSMENT TOOL NOW →
+                </button>
+                <button class="btn-ghost" onclick="closeSuccessModal()">
+                    Continue Browsing
+                </button>
+            </div>
+            
+            <div class="success-next-steps">
+                <h3>What happens next:</h3>
+                <ul>
+                    <li>📧 Email 1: Framework download (arrives in 2 minutes)</li>
+                    <li>🔥 Email 2: Assessment tool access</li>
+                    <li>📊 Email 3: Your personalized brutal analysis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/brutal-core.js"></script>
+    <script src="assets/js/interactive-flows.js"></script>
+    <script src="assets/js/conversion-tracking.js"></script>
+</body>
+</html>

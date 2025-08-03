@@ -1,0 +1,697 @@
+/* 
+ * DOJJJO Interactive Flows CSS
+ * Conversion-optimized components for user journey
+ */
+
+/* ====================================
+   HERO SECTION
+   ==================================== */
+
+.hero {
+    background: linear-gradient(135deg, var(--brutal-red) 0%, #F97316 100%);
+    color: var(--brutal-white);
+    padding: var(--space-20) 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: var(--border-thick);
+    box-shadow: var(--shadow-lg);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 15px,
+        rgba(255,255,255,0.05) 15px,
+        rgba(255,255,255,0.05) 30px
+    );
+    animation: slide 25s linear infinite;
+}
+
+@keyframes slide {
+    0% { transform: translateX(-100px); }
+    100% { transform: translateX(100px); }
+}
+
+.hero-title {
+    color: var(--brutal-white);
+    text-shadow: 2px 2px 0px var(--brutal-black);
+    position: relative;
+    z-index: 2;
+    margin-bottom: var(--space-6);
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: var(--font-weight-bold);
+    display: block;
+    margin-top: var(--space-4);
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-8);
+    font-weight: var(--font-weight-bold);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-container {
+    margin: var(--space-8) 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* ====================================
+   SOCIAL PROOF
+   ==================================== */
+
+.social-proof {
+    background: rgba(0, 0, 0, 0.2);
+    border: var(--border);
+    border-color: var(--brutal-white);
+    padding: var(--space-6);
+    margin-top: var(--space-8);
+    font-weight: var(--font-weight-bold);
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.social-proof strong {
+    font-weight: var(--font-weight-black);
+    text-transform: uppercase;
+}
+
+/* ====================================
+   LIVE ACTIVITY FEED
+   ==================================== */
+
+.live-activity {
+    position: fixed;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    max-width: 300px;
+    z-index: 1000;
+}
+
+.activity-item {
+    background: var(--brutal-white);
+    border: var(--border);
+    border-left: 4px solid var(--brutal-success);
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+    box-shadow: var(--shadow-md);
+    animation: slide-up 0.5s var(--ease-out);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+}
+
+@keyframes slide-up {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ====================================
+   FEAR APPEALS SECTION
+   ==================================== */
+
+.problem-section {
+    background: var(--brutal-white);
+    border-bottom: var(--border-thick);
+}
+
+.fear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+    margin: var(--space-8) 0;
+}
+
+.fear-card {
+    background: var(--brutal-white);
+    border: var(--border-thick);
+    border-color: var(--brutal-error);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    transition: all var(--duration-normal) var(--ease-out);
+    animation: pulse-fear 3s infinite;
+}
+
+.fear-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+@keyframes pulse-fear {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.fear-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+}
+
+.fear-stat {
+    background: var(--brutal-error);
+    color: var(--brutal-white);
+    padding: var(--space-2) var(--space-4);
+    font-weight: var(--font-weight-bold);
+    font-size: 0.875rem;
+    margin-top: var(--space-4);
+    text-transform: uppercase;
+}
+
+/* ====================================
+   URGENCY TIMER
+   ==================================== */
+
+.urgency-timer {
+    background: var(--brutal-error);
+    color: var(--brutal-white);
+    padding: var(--space-6);
+    border: var(--border-thick);
+    border-color: var(--brutal-black);
+    text-align: center;
+    margin: var(--space-8) auto;
+    max-width: 500px;
+    font-weight: var(--font-weight-bold);
+    animation: urgent-pulse 2s infinite;
+}
+
+@keyframes urgent-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: var(--shadow-lg);
+    }
+    50% { 
+        transform: scale(1.02);
+        box-shadow: var(--shadow-xl), 0 0 20px rgba(239, 68, 68, 0.5);
+    }
+}
+
+#countdown {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-black);
+    letter-spacing: 0.1em;
+}
+
+/* ====================================
+   EMAIL SEQUENCE VISUALIZATION
+   ==================================== */
+
+.email-sequence-section {
+    background: #F9FAFB;
+    border-bottom: var(--border-thick);
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-8);
+    color: var(--brutal-gray);
+}
+
+.email-timeline {
+    background: var(--brutal-white);
+    border: var(--border-thick);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.timeline-progress {
+    background: #E5E7EB;
+    height: 8px;
+    border: var(--border);
+    margin-bottom: var(--space-8);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, var(--brutal-red) 0%, var(--brutal-success) 100%);
+    height: 100%;
+    width: 20%;
+    transition: width var(--duration-slower) var(--ease-out);
+}
+
+.email-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.email-step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: var(--border);
+    background: var(--brutal-white);
+    transition: all var(--duration-normal) var(--ease-out);
+    cursor: pointer;
+}
+
+.email-step.active {
+    border-color: var(--brutal-red);
+    background: rgba(239, 68, 68, 0.05);
+    box-shadow: var(--shadow-md);
+}
+
+.email-step:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.step-number {
+    background: var(--brutal-red);
+    color: var(--brutal-white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-black);
+    font-size: 1.125rem;
+    flex-shrink: 0;
+}
+
+.email-step.active .step-number {
+    background: var(--brutal-success);
+}
+
+.step-content h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-2);
+    text-transform: uppercase;
+}
+
+.step-content p {
+    font-size: 0.875rem;
+    color: var(--brutal-gray);
+    margin-bottom: var(--space-2);
+}
+
+.preview-btn {
+    background: transparent;
+    border: 1px solid var(--brutal-gray);
+    padding: var(--space-1) var(--space-3);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.preview-btn:hover {
+    background: var(--brutal-black);
+    color: var(--brutal-white);
+}
+
+.timeline-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* ====================================
+   ASSESSMENT TOOL PREVIEW
+   ==================================== */
+
+.assessment-section {
+    background: var(--brutal-white);
+    border-bottom: var(--border-thick);
+}
+
+.assessment-preview {
+    background: #F9FAFB;
+    border: var(--border-thick);
+    padding: var(--space-8);
+    margin: var(--space-8) 0;
+}
+
+.step-indicator {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #E5E7EB;
+    border: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    color: var(--brutal-gray);
+}
+
+.step-completed {
+    background: var(--brutal-success);
+    color: var(--brutal-white);
+}
+
+.step-current {
+    background: var(--brutal-red);
+    color: var(--brutal-white);
+    animation: pulse-current 2s infinite;
+}
+
+@keyframes pulse-current {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.assessment-question {
+    margin-bottom: var(--space-6);
+}
+
+.assessment-question label {
+    display: block;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-2);
+    color: var(--brutal-black);
+}
+
+.assessment-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.assessment-results {
+    background: var(--brutal-white);
+    border: var(--border-thick);
+    border-color: var(--brutal-error);
+    padding: var(--space-6);
+    margin-top: var(--space-8);
+}
+
+.assessment-results h4 {
+    color: var(--brutal-error);
+    margin-bottom: var(--space-4);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.result-score {
+    font-weight: var(--font-weight-black);
+}
+
+.result-warning {
+    background: var(--brutal-error);
+    color: var(--brutal-white);
+    padding: var(--space-4);
+    margin-top: var(--space-4);
+    font-weight: var(--font-weight-bold);
+}
+
+.assessment-cta {
+    text-align: center;
+    margin-top: var(--space-8);
+}
+
+.cta-subtext {
+    margin-top: var(--space-4);
+    color: var(--brutal-gray);
+    font-weight: var(--font-weight-medium);
+}
+
+/* ====================================
+   MODAL SYSTEM
+   ==================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: modal-fade-in var(--duration-normal) var(--ease-out);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+@keyframes modal-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: var(--brutal-white);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-xl);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modal-slide-up var(--duration-slow) var(--ease-out);
+}
+
+@keyframes modal-slide-up {
+    from { 
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    color: var(--brutal-black);
+    transition: color var(--duration-normal) var(--ease-out);
+    z-index: 1;
+}
+
+.modal-close:hover {
+    color: var(--brutal-red);
+}
+
+.modal-header {
+    padding: var(--space-8) var(--space-6) var(--space-4);
+    text-align: center;
+    border-bottom: var(--border);
+}
+
+.modal-header h2 {
+    color: var(--brutal-red);
+    margin-bottom: var(--space-2);
+}
+
+.email-form {
+    padding: var(--space-6);
+}
+
+.input-validation {
+    font-size: 0.875rem;
+    margin-top: var(--space-2);
+    min-height: 1.25rem;
+}
+
+.input-validation.error {
+    color: var(--brutal-error);
+}
+
+.input-validation.success {
+    color: var(--brutal-success);
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: var(--space-4);
+    font-size: 0.875rem;
+    color: var(--brutal-gray);
+}
+
+.modal-social-proof {
+    background: #F9FAFB;
+    padding: var(--space-6);
+    border-top: var(--border);
+    text-align: center;
+}
+
+.success-metrics {
+    display: flex;
+    justify-content: space-around;
+    margin-top: var(--space-4);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+}
+
+/* ====================================
+   SUCCESS MODAL
+   ==================================== */
+
+.success-content {
+    max-width: 600px;
+    text-align: center;
+}
+
+.success-header {
+    padding: var(--space-8);
+    border-bottom: var(--border);
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: var(--brutal-success);
+    margin-bottom: var(--space-4);
+}
+
+.success-actions {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.success-next-steps {
+    background: #F9FAFB;
+    padding: var(--space-6);
+    border-top: var(--border);
+    text-align: left;
+}
+
+.success-next-steps ul {
+    list-style: none;
+    margin-top: var(--space-4);
+}
+
+.success-next-steps li {
+    padding: var(--space-2) 0;
+    font-weight: var(--font-weight-medium);
+}
+
+/* ====================================
+   EMAIL PREVIEW MODAL
+   ==================================== */
+
+.email-preview-content {
+    max-width: 700px;
+    width: 95%;
+}
+
+#emailPreviewContent {
+    padding: var(--space-6);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN
+   ==================================== */
+
+@media (max-width: 767px) {
+    .hero {
+        padding: var(--space-16) 0;
+    }
+    
+    .fear-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .email-steps {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .assessment-actions {
+        flex-direction: column;
+    }
+    
+    .live-activity {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        max-width: none;
+        margin: var(--space-4) 0;
+    }
+    
+    .success-metrics {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: var(--space-4);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .email-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ====================================
+   PERFORMANCE OPTIMIZATIONS
+   ==================================== */
+
+.fear-card,
+.email-step,
+.modal-content {
+    will-change: transform;
+}
+
+/* Intersection Observer animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all var(--duration-slow) var(--ease-out);
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

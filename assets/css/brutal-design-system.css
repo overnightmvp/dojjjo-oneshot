@@ -1,0 +1,413 @@
+/* 
+ * DOJJJO Brutal Design System - Interactive Flows
+ * Neo-brutalist CSS architecture for conversion optimization
+ * Optimized for Claude Code rapid generation
+ */
+
+/* ====================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ==================================== */
+
+:root {
+    /* Brutal Brand Identity */
+    --brutal-red: #EF4444;
+    --brutal-black: #000000;
+    --brutal-white: #FFFFFF;
+    --brutal-success: #10B981;
+    --brutal-warning: #F59E0B;
+    --brutal-error: #DC2626;
+    --brutal-gray: #6B7280;
+    
+    /* Typography System */
+    --font-primary: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+    --font-weight-black: 900;
+    
+    /* Spacing System (8px base) */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-16: 4rem;    /* 64px */
+    --space-20: 5rem;    /* 80px */
+    
+    /* Touch Targets */
+    --touch-target: 2.75rem; /* 44px minimum */
+    --touch-large: 3.5rem;   /* 56px large */
+    
+    /* Brutal Shadows - NO BLUR */
+    --shadow-sm: 2px 2px 0px var(--brutal-black);
+    --shadow-md: 4px 4px 0px var(--brutal-black);
+    --shadow-lg: 6px 6px 0px var(--brutal-black);
+    --shadow-xl: 8px 8px 0px var(--brutal-black);
+    
+    /* Interactive Shadows */
+    --shadow-hover: 6px 6px 0px var(--brutal-black);
+    --shadow-active: 2px 2px 0px var(--brutal-black);
+    
+    /* Border System */
+    --border-width: 2px;
+    --border-thick: 4px;
+    --border: var(--border-width) solid var(--brutal-black);
+    --border-thick: var(--border-thick) solid var(--brutal-black);
+    
+    /* Animation System */
+    --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+    --ease-in: cubic-bezier(0.42, 0, 1, 1);
+    --linear: cubic-bezier(0, 0, 1, 1);
+    
+    --duration-fast: 100ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --duration-slower: 500ms;
+}
+
+/* ====================================
+   RESET & BASE STYLES
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--brutal-black);
+    background: var(--brutal-white);
+    font-weight: var(--font-weight-normal);
+}
+
+/* ====================================
+   TYPOGRAPHY SYSTEM
+   ==================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-black);
+    line-height: 1.2;
+    color: var(--brutal-black);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+p {
+    margin-bottom: var(--space-4);
+    color: var(--brutal-black);
+}
+
+a {
+    color: var(--brutal-red);
+    text-decoration: none;
+    transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+/* ====================================
+   LAYOUT COMPONENTS
+   ==================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+.section {
+    padding: var(--space-20) 0;
+}
+
+/* ====================================
+   BUTTON SYSTEM
+   ==================================== */
+
+.btn-brutal-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-black);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--brutal-red);
+    color: var(--brutal-white);
+    border: var(--border);
+    border-radius: 0;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+    box-shadow: var(--shadow-md);
+    min-height: var(--touch-target);
+    user-select: none;
+    will-change: transform, box-shadow;
+}
+
+.btn-brutal-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-brutal-primary:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-brutal-secondary {
+    background: var(--brutal-white);
+    color: var(--brutal-black);
+    border: var(--border);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-brutal-secondary:hover {
+    background: var(--brutal-black);
+    color: var(--brutal-white);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--brutal-black);
+    border: var(--border);
+    box-shadow: none;
+}
+
+.btn-ghost:hover {
+    background: var(--brutal-black);
+    color: var(--brutal-white);
+}
+
+.btn-large {
+    padding: var(--space-5) var(--space-12);
+    font-size: 1.25rem;
+    min-height: var(--touch-large);
+}
+
+/* ====================================
+   FORM COMPONENTS
+   ==================================== */
+
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: var(--space-4);
+    border: var(--border);
+    border-radius: 0;
+    font-size: 1rem;
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-medium);
+    background: var(--brutal-white);
+    color: var(--brutal-black);
+    transition: all var(--duration-normal) var(--ease-out);
+    box-shadow: var(--shadow-sm);
+    min-height: var(--touch-target);
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--brutal-red);
+    border-width: var(--border-thick);
+    box-shadow: var(--shadow-md);
+}
+
+/* ====================================
+   NAVIGATION
+   ==================================== */
+
+.brand-nav {
+    background: var(--brutal-black);
+    color: var(--brutal-white);
+    padding: var(--space-4);
+    border-bottom: var(--border);
+    border-color: var(--brutal-red);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-nav a {
+    color: var(--brutal-white);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid transparent;
+    transition: all var(--duration-normal) var(--ease-out);
+    margin-right: var(--space-4);
+}
+
+.brand-nav a:hover, .nav-cta {
+    border-color: var(--brutal-red);
+    background: var(--brutal-red);
+    color: var(--brutal-white);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ====================================
+   SKIP LINK ACCESSIBILITY
+   ==================================== */
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--brutal-black);
+    color: var(--brutal-white);
+    padding: var(--space-2);
+    text-decoration: none;
+    z-index: 1001;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Focus management */
+*:focus {
+    outline: 3px solid var(--brutal-red);
+    outline-offset: 2px;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN
+   ==================================== */
+
+@media (max-width: 767px) {
+    .container {
+        padding: 0 var(--space-3);
+    }
+    
+    .btn-brutal-primary,
+    .btn-brutal-secondary,
+    .btn-ghost {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .brand-nav {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+    
+    .brand-nav a {
+        margin-right: 0;
+        margin-bottom: var(--space-2);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .btn-brutal-primary {
+        min-width: 120px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .btn-brutal-primary:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* ====================================
+   PERFORMANCE OPTIMIZATIONS
+   ==================================== */
+
+/* GPU Acceleration */
+.btn-brutal-primary,
+.btn-brutal-secondary,
+.btn-ghost {
+    transform: translateZ(0);
+    will-change: transform, box-shadow;
+}
+
+/* Reduce Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-width: 3px;
+        --border-thick: 5px;
+    }
+}
+
+/* ====================================
+   UTILITY CLASSES
+   ==================================== */
+
+.brutal-red { color: var(--brutal-red); }
+.brutal-black { color: var(--brutal-black); }
+.brutal-white { color: var(--brutal-white); }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-black { font-weight: var(--font-weight-black); }
+
+.uppercase { text-transform: uppercase; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-8 { margin-bottom: var(--space-8); }
+
+.mt-0 { margin-top: 0; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-8 { margin-top: var(--space-8); }
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
